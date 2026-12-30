@@ -39,3 +39,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Hygiene, IDE/OS, and local agent configs
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+.env.local
+.env.*.local
+!.env.example
+Thumbs.db
+.vscode/
+.idea/
+AGENTS.md
+CLAUDE.md
+HANDOFF.md
+LESSONS.md
+QWEN.md
+.agents/
+.openai/
+*.skill

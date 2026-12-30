@@ -20,7 +20,6 @@ import {
   PromptInputAttachment,
   PromptInputAttachments,
   PromptInputBody,
-  PromptInputButton,
   PromptInputHeader,
   PromptInputSelect,
   PromptInputSelectContent,
@@ -32,7 +31,7 @@ import {
   PromptInputFooter,
   PromptInputTools,
 } from '@/components/ai-elements/prompt-input';
-import { Fragment, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { CopyIcon, RefreshCcwIcon } from 'lucide-react';
 import {
@@ -198,7 +197,7 @@ const ChatBotDemo = () => {
                               {part.text}
                             </MessageResponse>
                           </MessageContent>
-                          {message.role === 'assistant' && i === messages.length - 1 && (
+                          {message.role === 'assistant' && message.id === messages.at(-1)?.id && i === message.parts.length - 1 && (
                             <MessageActions>
                               <MessageAction
                                 onClick={() => regenerate()}
@@ -285,4 +284,3 @@ const ChatBotDemo = () => {
   );
 };
 export default ChatBotDemo;
-// Frontend update: Added chat interface layout
